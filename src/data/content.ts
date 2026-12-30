@@ -34,7 +34,7 @@ export const content = {
       { number: '03', type: 'PROJECTE PROFESSIONAL · ANONIMITZAT', title: 'Plataforma d’operacions i logística', text: 'Disseny tècnic de noves funcionalitats i evolutius, coordinació de desenvolupadors i suport a les posades en producció d’una plataforma amb múltiples integracions.', stack: 'Java · Spring Boot · React · Integracions', status: 'Experiència professional' },
       { number: '04', type: 'PROJECTE PROFESSIONAL · ANONIMITZAT', title: 'Automatització industrial', text: 'Participació en l’automatització de processos de planta i en la representació de mètriques i informació operativa per donar suport a aplicacions de producció.', stack: 'Backend · Integració · Observabilitat', status: 'Experiència professional' },
     ],
-    beyondLabel: '04 / MÉS ENLLÀ DEL FEINA',
+    beyondLabel: '04 / MÉS ENLLÀ DE LA FEINA',
     beyondTitle: 'Curiositat també fora del codi.',
     beyond: [
       ['Homelab i self-hosting', 'Infraestructura pròpia, contenidors, Kubernetes, observabilitat i serveis autoallotjats.'],
