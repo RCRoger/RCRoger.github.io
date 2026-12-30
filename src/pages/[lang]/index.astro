@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { content, locales, type Locale } from '../../data/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = content[lang];
+const pageTitle = 'Roger Raventós — Software Engineer & Architecture';
+const description = t.summary;
+---
+<BaseLayout title={pageTitle} description={description} lang={lang}>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href={`/${lang}/`} aria-label="Roger Raventós home">RR<span>.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {t.nav.map(([label, href]) => <a href={href}>{label}</a>)}
+      </nav>
+      <div class="topbar-right">
+        <div class="language-switch" aria-label="Choose language">
+          {locales.map((locale) => <a class:list={[{ active: locale === lang }]} href={`/${locale}/`} lang={locale}>{locale.toUpperCase()}</a>)}
+        </div>
+        <a class="top-contact" href="#contact">{t.ctaContact} <span>↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span>{t.eyebrow}</p>
+            <h1>{t.intro}<br /><span>{t.introAccent}</span></h1>
+            <p class="hero-summary">{t.summary}</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">{t.ctaProjects} <span>↘</span></a>
+              <a class="text-link" href="#contact">{t.ctaContact} <span>↗</span></a>
+            </div>
+          </div>
+          <div class="hero-aside">
+            <div class="hero-index">PORTFOLIO <span>2026</span></div>
+            <div class="orbit-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+              <div class="orbit-core"><span>RR</span></div>
+              <i class="orbit-node node-one"></i><i class="orbit-node node-two"></i><i class="orbit-node node-three"></i>
+            </div>
+            <div class="hero-aside-bottom"><span>BASED IN</span><strong>{t.location}</strong></div>
+          </div>
+        </div>
+        <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 05</span></div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="section-label">{t.aboutLabel}</div>
+        <div class="section-content">
+          <h2>{t.aboutTitle}</h2>
+          <div class="about-columns">
+            <p>{t.aboutText}</p><p>{t.aboutText2}</p>
+          </div>
+          <div class="focus-block">
+            <span class="micro-label">{t.focusTitle}</span>
+            <div class="focus-list">{t.focus.map((item, i) => <span><b>0{i + 1}</b>{item}</span>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience-section" id="experience">
+        <div class="section-label">{t.experienceLabel}</div>
+        <div class="section-content">
+          <h2>{t.experienceTitle}</h2>
+          <div class="experience-card">
+            <div class="experience-heading">
+              <div><p class="micro-label">PROFESSIONAL JOURNEY</p><h3>{t.company}</h3><p class="experience-role">{t.role}</p></div>
+              <span class="date-range">{t.dates}</span>
+            </div>
+            <p class="experience-description">{t.experienceText}</p>
+            <div class="career-track">
+              {t.progression.map(([role, dates], i) => <div class="career-step"><span class="career-marker">{String(i + 1).padStart(2, '0')}</span><div><strong>{role}</strong><small>{dates}</small></div></div>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects-section" id="projects">
+        <div class="section-label">{t.projectLabel}</div>
+        <div class="section-content">
+          <div class="section-heading-row"><h2>{t.projectTitle}</h2><p>{t.projectLead}</p></div>
+          <div class="project-list">
+            {t.projects.map((project) => <article class="project-card">
+              <div class="project-number">{project.number}</div>
+              <div class="project-main">
+                <p class="micro-label">{project.type}</p>
+                <h3>{project.title}</h3>
+                <p class="project-description">{project.text}</p>
+                <div class="project-meta"><span>{project.stack}</span><span class="project-status">{project.status}</span></div>
+              </div>
+              {project.href && <a class="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label="View GitHub profile">↗</a>}
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="section beyond-section" id="beyond">
+        <div class="section-label">{t.beyondLabel}</div>
+        <div class="section-content">
+          <h2>{t.beyondTitle}</h2>
+          <div class="beyond-grid">
+            {t.beyond.map(([title, text], i) => <article class="beyond-card"><span class="beyond-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="section-label">{t.contactLabel}</div>
+        <div class="contact-content">
+          <p class="eyebrow"><span class="status-dot"></span>{t.availability}</p>
+          <h2>{t.contactTitle}</h2>
+          <p>{t.contactText}</p>
+          <a class="button button-primary" href="https://github.com/RCRoger" target="_blank" rel="noreferrer">{t.github} <span>↗</span></a>
+        </div>
+        <div class="contact-mark" aria-hidden="true">RR<span>.</span></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="wordmark" href={`/${lang}/`}>RR<span>.</span></a><span>© {new Date().getFullYear()} Roger Raventós</span><span>{t.footer}</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+  </div>
+</BaseLayout>
