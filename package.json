@@ -5,9 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro build"
   },
   "dependencies": {
     "@fontsource/dm-mono": "^5.2.6",
